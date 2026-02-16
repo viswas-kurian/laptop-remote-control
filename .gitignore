@@ -1,0 +1,12 @@
+# Ignore Node dependencies
+node_modules/
+npm-debug.log*
+
+# Ignore Python cache and virtual environments
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Ignore the screenshot we generated
+screen.png

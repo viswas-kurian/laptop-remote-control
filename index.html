@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Remote Control</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #121212; color: white; }
+        button { width: 80%; padding: 20px; margin: 10px; font-size: 1.2rem; border: none; border-radius: 10px; cursor: pointer; transition: 0.2s; }
+        .vol-up { background: #4CAF50; color: white; }
+        .vol-down { background: #f44336; color: white; }
+        .mute { background: #2196F3; color: white; }
+        .screenshot { background: #FF9800; color: white; }
+        .sleep { background: #9C27B0; color: white; }
+        .shutdown { background: #b71c1c; color: white; }
+        button:active { transform: scale(0.95); opacity: 0.8; }
+        #status-bar { transition: background 0.3s ease; }
+    </style>
+</head>
+<body>
+    <h1>💻 Laptop Remote</h1>
+    
+    <div id="status-bar" style="padding: 10px; margin-bottom: 10px; border-radius: 5px; text-align: center; font-weight: bold; min-height: 20px; width: 80%;">
+        Ready...
+    </div>
+    
+    <button class="vol-up" onclick="sendCommand('volume_up')">🔊 Volume Up</button>
+    <button class="vol-down" onclick="sendCommand('volume_down')">🔉 Volume Down</button>
+    <button class="mute" onclick="sendCommand('mute')">🔇 Mute/Unmute</button>
+    <button class="screenshot" onclick="sendCommand('screenshot')">📸 Screenshot</button>
+    <button class="sleep" onclick="sendCommand('sleep')">😴 Sleep</button>
+    <button class="shutdown" onclick="sendCommand('shutdown')">⏻ Shutdown</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io(); 
+        const statusDiv = document.getElementById('status-bar');
+
+        // Listen for the 'status-update' message FROM the laptop
+        socket.on('status-update', (data) => {
+            statusDiv.innerText = data.msg;
+            statusDiv.style.background = data.color;
+            
+            // Clear the message after 2 seconds
+            setTimeout(() => {
+                statusDiv.innerText = "Ready...";
+                statusDiv.style.background = "transparent";
+            }, 2000);
+        });
+
+        function sendCommand(cmd) {
+            // confirmation for destructive actions
+            if (cmd === 'shutdown') {
+                if (!confirm('Are you sure you want to shut down the remote PC?')) return;
+            } else if (cmd === 'sleep') {
+                if (!confirm('Put the remote PC to sleep?')) return;
+            }
+
+            console.log("Sending:", cmd);
+            socket.emit('remote-command', cmd);
+        }
+    </script>
+</body>
+</html>
