@@ -27,7 +27,9 @@ Building this helped me move past "copy-pasting" and forced me to understand:
     ```bash
    node server.js
 4. **Connect:**
+   
    Find your laptop's local IPv4 (e.g., 192.168.1.8) and visit http://YOUR_IP:3000 on your phone.
+   
    Note: For this to work, both the laptop and phone must be on the same Wi-Fi network, and the firewall must be configured to allow traffic on Port 3000.
 
 _Developed by Viswas B Kurian as a practical study in Full-Stack Networking._
