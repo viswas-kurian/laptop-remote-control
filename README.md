@@ -24,8 +24,9 @@ Building this helped me move past "copy-pasting" and forced me to understand:
    npm install
    pip install pyautogui
 2. **Run The Server:**
+    ```bash
    node server.js
-3. **Connect:**
+4. **Connect:**
    Find your laptop's local IPv4 (e.g., 192.168.1.8) and visit http://YOUR_IP:3000 on your phone.
    Note: For this to work, both the laptop and phone must be on the same Wi-Fi network, and the firewall must be configured to allow traffic on Port 3000.
 
